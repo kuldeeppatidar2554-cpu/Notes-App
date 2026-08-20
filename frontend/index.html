@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Notes</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header class="header">
+        <div class="header-container">
+            <h1 class="logo">My Notes</h1>
+            <div class="search-container">
+                <input type="text" id="searchInput" placeholder="Search notes...">
+                <button id="searchBtn" class="btn btn-secondary">Search</button>
+            </div>
+            <button id="newNoteBtn" class="btn btn-primary">New Note</button>
+        </div>
+    </header>
+
+    <main class="main-container">
+        <div class="category-filters" id="categoryFilters">
+            <button class="filter-btn active" data-category="All">All</button>
+            <button class="filter-btn" data-category="Study">Study</button>
+            <button class="filter-btn" data-category="Personal">Personal</button>
+            <button class="filter-btn" data-category="Work">Work</button>
+            <button class="filter-btn" data-category="Ideas">Ideas</button>
+            <button class="filter-btn" data-category="Other">Other</button>
+        </div>
+
+        <div id="loadingState" class="state-message hidden">
+            <div class="spinner"></div>
+            <p>Loading notes...</p>
+        </div>
+
+        <div id="emptyState" class="state-message hidden">
+            <p>No notes found.</p>
+        </div>
+
+        <div class="notes-grid" id="notesGrid">
+            <!-- Notes will be dynamically inserted here -->
+        </div>
+    </main>
+
+    <!-- Create/Edit Note Modal -->
+    <div id="noteModal" class="modal hidden">
+        <div class="modal-content">
+            <h2 id="modalTitle">Create New Note</h2>
+            <form id="noteForm">
+                <input type="hidden" id="noteId">
+                <div class="form-group">
+                    <label for="title">Title</label>
+                    <input type="text" id="title" required maxlength="255" placeholder="Enter note title">
+                </div>
+                <div class="form-group">
+                    <label for="category">Category</label>
+                    <select id="category" required>
+                        <option value="" disabled selected>Select a category</option>
+                        <option value="Study">Study</option>
+                        <option value="Personal">Personal</option>
+                        <option value="Work">Work</option>
+                        <option value="Ideas">Ideas</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="content">Content</label>
+                    <textarea id="content" required rows="6" maxlength="5000" placeholder="Enter note content"></textarea>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" id="cancelBtn" class="btn btn-secondary">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Save Note</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Toast Container for messages -->
+    <div id="toastContainer" class="toast-container"></div>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
